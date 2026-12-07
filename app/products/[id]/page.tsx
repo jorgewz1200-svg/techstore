@@ -1,95 +1,43 @@
-async function getProduct(
-  id: string
-) {
-  const response =
-    await fetch(
-      `https://fakestoreapi.com/products/${id}`
-    );
-
-  return response.json();
-}
-
-export default async function ProductPage(
-  {
-    params,
-  }: {
-    params: Promise<{
-      id: string;
-    }>;
-  }
-) {
-  const { id } =
-    await params;
-
-  const product =
-    await getProduct(id);
-
-  return (
-    <div>
-      <img
-        src={product.image}
-        alt={product.title}
-        className="h-60"
-      />
-
-      <h1 className="text-3xl font-bold">
-        {product.title}
-      </h1>
-
-      <p>
-        {product.description}
-      </p>
-
-      <p>
-        ${product.price}
-      </p>
-    </div>
+async function getProduct(id: string) {
+  const response = await fetch(
+    `https://fakestoreapi.com/products/${id}`
   );
-}async function getProduct(
-  id: string
-) {
-  const response =
-    await fetch(
-      `https://fakestoreapi.com/products/${id}`
-    );
+
+  if (!response.ok) {
+    throw new Error("Producto no encontrado");
+  }
 
   return response.json();
 }
 
-export default async function ProductPage(
-  {
-    params,
-  }: {
-    params: Promise<{
-      id: string;
-    }>;
-  }
-) {
-  const { id } =
-    await params;
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
 
-  const product =
-    await getProduct(id);
+  const product = await getProduct(id);
 
   return (
-    <div>
+    <main className="p-6">
       <img
         src={product.image}
         alt={product.title}
-        className="h-60"
+        className="h-60 mx-auto object-contain"
       />
 
-      <h1 className="text-3xl font-bold">
+      <h1 className="text-3xl font-bold mt-6">
         {product.title}
       </h1>
 
-      <p>
+      <p className="mt-4">
         {product.description}
       </p>
 
-      <p>
+      <p className="text-2xl font-bold text-green-600 mt-4">
         ${product.price}
       </p>
-    </div>
+    </main>
   );
 }
